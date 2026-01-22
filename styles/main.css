@@ -1,0 +1,297 @@
+/* ===== Reset ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Arial,
+    sans-serif;
+  background-color: #f7f9fc;
+  color: #1f2937;
+  line-height: 1.6;
+}
+
+/* ------- Screen ------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #f7f9fc;
+  border-bottom: 1px solid #e5e7eb;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px 4px;
+}
+
+main {
+  padding-top: 12px;
+}
+
+.layout {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+
+.progress {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.progress__item {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.progress__item.is-active {
+  color: #111827;
+  font-weight: 600;
+}
+
+.progress__item.is-done {
+  color: #2565c6;
+}
+
+.title {
+  font-size: 26px;
+  font-weight: 600;
+  margin: 0 0 24px;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  font-size: 16px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.option:hover:not(:disabled) {
+  background-color: #f3f4f6;
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.option__letter {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.option.is-correct {
+  border-color: #20cc10;
+  background-color: #ecfdf5;
+}
+
+.option.is-wrong {
+  border-color: #dc1b1b;
+  background-color: #fef2f2;
+}
+
+.option.is-chosen {
+  outline: 2px solid rgba(0, 0, 0, 0.05);
+}
+
+.hint {
+  font-size: 14px;
+  color: #6b7280;
+  margin-top: 8px;
+}
+
+.form {
+  max-width: 420px;
+}
+
+.label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #374151;
+}
+
+.input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #0b8800;
+}
+
+.input[aria-invalid='true'] {
+  border-color: #ef4444;
+}
+
+.actions {
+  margin-top: 20px;
+}
+
+.btn {
+  padding: 12px 20px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.btn:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.btn--secondary {
+  background-color: #e5e7eb;
+  color: #111827;
+}
+
+.results {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.result-row__q {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.result-row__is-correct {
+  font-size: 14px;
+  color: #374151;
+}
+
+.pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.pill--correct {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.pill--bad {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* ----- Media queries ----- */
+@media (prefers-color-scheme: dark) {
+  header {
+    background-color: #1c1e23;
+    border-bottom-color: #2f3440;
+  }
+
+  body {
+    background-color: #1c1e23;
+    color: #feffff;
+  }
+
+  .progress__item.is-active {
+    color: #34a8bf;
+  }
+
+  .result-row__is-correct {
+    color: #939dad;
+  }
+}
+
+@media (max-width: 520px) {
+  .layout {
+    padding: 20px 14px 32px;
+  }
+
+  .title {
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+
+  .progress {
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .progress__item {
+    font-size: 12px;
+  }
+
+  .option {
+    padding: 14px 14px;
+    font-size: 15px;
+    gap: 12px;
+  }
+
+  .option__letter {
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+  }
+
+  .form {
+    max-width: 100%;
+  }
+
+  .input {
+    font-size: 16px;
+    padding: 12px 12px;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 12px 16px;
+  }
+
+  .actions {
+    margin-top: 16px;
+  }
+}
