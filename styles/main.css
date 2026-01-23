@@ -274,7 +274,11 @@ main {
   .option__letter {
     width: 28px;
     height: 28px;
+    min-width: 28px;
+    min-height: 28px;
+    flex: 0 0 28px;
     font-size: 13px;
+    line-height: 1;
   }
 
   .form {
